@@ -17,13 +17,10 @@ Build **Omni**, our own terminal coding agent in TypeScript, in the same categor
 - Language: TypeScript, strict, ESM. Node runtime.
 - We write the agent loop and tools ourselves on top of a raw model API client, behind a `Provider` interface.
 - Resource lifetimes use explicit resource management (see [Resource management](#resource-management-the-raii-equivalent)).
-
-### Open (decide in Phase 0; record the answer here)
-
-- Provider scope for v1: Anthropic only, or also OpenAI-compatible and local models. Recommendation: Anthropic first, but keep `Provider` neutral and prove it with a second provider in Phase 5.
-- Repo layout. Recommendation: a new `ts/` directory beside `Package_project/`, switching to the repo root once the port reaches parity.
-- npm package name and license.
-- Project-memory filename. Recommendation: read `OMNI.md`, and also `AGENTS.md` (the Codex convention) and `CLAUDE.md` as fallbacks.
+- Providers: Anthropic only in v1. `Provider` stays neutral; an OpenAI-compatible provider proves it in Phase 5.
+- Repo layout: TypeScript lives in `ts/` beside `Package_project/`. Move it to the repo root at Phase 2 parity, when the Python package goes to a `legacy/` branch.
+- Package: npm name `omni-cli`, license MIT. On 2026-12-11 `omni-cli` was unpublished but `omnicli` exists, and npm may reject names that differ only by punctuation **(verify with a dry-run publish in Phase 7)**. Fallback: a scoped name.
+- Project memory: read `OMNI.md`, then `AGENTS.md`, then `CLAUDE.md`, first match wins.
 
 ## Starting point: legacy Python Omni (reference only)
 
@@ -64,7 +61,7 @@ Each phase lists goal, steps (checkboxes, the only progress record), recommendat
 
 Goal: remove ambiguity before writing the new code.
 
-- [ ] 0.1 Answer the "Open" decisions above and record them in this file.
+- [x] 0.1 Answer the open decisions and record them under "Decided".
 - [ ] 0.2 Scaffold the TS package: strict `tsconfig`, ESM, vitest, eslint, CI matrix on supported Node versions.
 - [ ] 0.3 Port the legacy tests (gate, workspace, trust, config) to vitest as failing specs before porting the code.
 - [ ] 0.4 Write the event model: the typed stream the loop emits (text delta, tool request, tool result, permission request, usage, error, done). The UI, headless mode and tests all consume only this.
@@ -182,7 +179,7 @@ Derived from the checkboxes above. Update after every tick.
 
 | Phase | Done / Total |
 |---|---|
-| 0 Decisions and spec | 0 / 4 |
+| 0 Decisions and spec | 1 / 4 |
 | 1 Core runtime | 0 / 6 |
 | 2 Interactive UI | 0 / 5 |
 | 3 Reliability and sessions | 0 / 6 |
@@ -191,4 +188,4 @@ Derived from the checkboxes above. Update after every tick.
 | 6 Safety and sandboxing | 0 / 4 |
 | 7 Packaging and release | 0 / 5 |
 
-**Milestones complete: 0 / 40**
+**Milestones complete: 1 / 40**
