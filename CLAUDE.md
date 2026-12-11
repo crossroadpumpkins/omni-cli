@@ -21,6 +21,7 @@ Build **Omni**, our own terminal coding agent in TypeScript, in the same categor
 - Repo layout: TypeScript lives in `ts/` beside `Package_project/`. Move it to the repo root at Phase 2 parity, when the Python package goes to a `legacy/` branch.
 - Package: npm name `omni-cli`, license MIT. On 2026-12-11 `omni-cli` was unpublished but `omnicli` exists, and npm may reject names that differ only by punctuation **(verify with a dry-run publish in Phase 7)**. Fallback: a scoped name.
 - Project memory: read `OMNI.md`, then `AGENTS.md`, then `CLAUDE.md`, first match wins.
+- Runtime: Node 24 or later (`engines: ">=24"`), so `using` runs natively with no polyfill. Confirm Node 24 has `DisposableStack`, `AsyncDisposableStack` and `SuppressedError` when scaffolding **(verify)**.
 
 ## Starting point: legacy Python Omni (reference only)
 
@@ -51,7 +52,7 @@ Pitfalls to design around:
 - `FinalizationRegistry` is not a cleanup mechanism; at most use it to log a leak in dev.
 - `await using` needs an `async` function; `using` is block-scoped only.
 
-Toolchain, as observed on 2026-12-11 in this environment (verify when scaffolding): Node 22 cannot parse `using` natively; esbuild (0.28.2) lowers it for a `node22` target and the cleanup order is correct; Node 22 has `Symbol.dispose` / `Symbol.asyncDispose` but **not** `DisposableStack`, `AsyncDisposableStack` or `SuppressedError`. So either require a Node release that ships them (check which) or add a polyfill (e.g. `core-js`) **(verify)**. `tsconfig`: include `esnext.disposable` in `lib`. `npm` latest `typescript` was 7.0.2.
+Toolchain, as observed on 2026-12-11 in this environment (verify when scaffolding): Node 22 cannot parse `using` natively; esbuild (0.28.2) lowers it for a `node22` target and the cleanup order is correct; Node 22 has `Symbol.dispose` / `Symbol.asyncDispose` but **not** `DisposableStack`, `AsyncDisposableStack` or `SuppressedError`. That is why the runtime decision is Node 24+; this sandbox's Node 22 can't run the built package, so install Node 24 before scaffolding. `tsconfig`: include `esnext.disposable` in `lib`. `npm` latest `typescript` was 7.0.2.
 
 ## Phases
 
